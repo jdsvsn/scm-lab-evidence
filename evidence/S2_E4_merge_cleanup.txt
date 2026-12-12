@@ -1,0 +1,28 @@
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+$ git pull
+From https://github.com/jdsvsn/scm-lab-evidence
+   edd2edc..93fe45c  main       -> origin/main
+Updating edd2edc..93fe45c
+Fast-forward
+ session2/traceability-note.md | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+ create mode 100644 session2/traceability-note.md
+$ git branch -d issue-1-traceability-template
+Deleted branch issue-1-traceability-template (was 032a7b4).
+$ git log --oneline --graph
+*   93fe45c (HEAD -> main, origin/main, origin/HEAD) Merge pull request #2 from jdsvsn/issue-1-traceability-template
+|\  
+| * 032a7b4 (origin/issue-1-traceability-template) Add commit row to traceability template per review (refs #1)
+| * 2adf2c7 Add traceability note template (refs #1)
+|/  
+*   edd2edc Resolve conflict: staging first, production after approval
+|\  
+| * 8af25f8 Set deployment target to production
+* | 7696554 Set deployment target to staging
+|/  
+* 7380866 Add conflict demo base file
+* 61a4c58 Add Session 1 reflection
+$ git log --oneline --merges -1
+93fe45c (HEAD -> main, origin/main, origin/HEAD) Merge pull request #2 from jdsvsn/issue-1-traceability-template

@@ -1,0 +1,70 @@
+$ git switch my-resume
+Switched to a new branch 'my-resume'
+branch 'my-resume' set up to track 'origin/my-resume'.
+$ git merge origin/main
+Auto-merging resume.md
+CONFLICT (content): Merge conflict in resume.md
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status
+On branch my-resume
+Your branch is up to date with 'origin/my-resume'.
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Changes to be committed:
+	modified:   README.md
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   resume.md
+
+$ cat resume.md   (conflict markers)
+# GitHub Teacher
+
+Charting the knowledge of the Internet, just like Galileo charted the stars.
+
+## Experience
+
+### GitHub Trainer
+
+Teach all things Git, give away all the stickers, ensure world peace.
+
+### Supportocat
+
+Provide world class support to customers on the GitHub platform
+
+## Skills
+
+### Education
+
+Developed and maintained various conference talks, online training, and in-person trainings covering various topics including Git, GitHub, and Open Source.
+
+### Leadership
+
+Managed multiple asynchronous teams in the development, maintenance, and release of various web applications and websites.
+<<<<<<< HEAD
+- Contributed to open source projects
+=======
+- Built internal tools
+>>>>>>> origin/main
+# edited resume.md: kept "- Contributed to open source projects" (my-resume), removed markers
+$ tail -3 resume.md
+
+Managed multiple asynchronous teams in the development, maintenance, and release of various web applications and websites.
+- Contributed to open source projects
+$ git add resume.md
+$ git commit -m "Resolve merge conflict: keep open source contribution from my-resume"
+[my-resume 6b4e0b3] Resolve merge conflict: keep open source contribution from my-resume
+$ git push
+To https://github.com/jdsvsn/resolve-merge-conflicts.git
+   471c4e7..6b4e0b3  my-resume -> my-resume
+$ git log --oneline --graph --all -8
+*   6b4e0b3 (HEAD -> my-resume, origin/my-resume) Resolve merge conflict: keep open source contribution from my-resume
+|\  
+| * 9798d59 (origin/main, origin/HEAD, main) Add internal experience
+| * 3adeceb Start exercise
+* | 471c4e7 Add open source experience
+|/  
+* 15b96ac Initial commit

@@ -1,0 +1,14 @@
+$ git switch -c session1-notes
+Switched to a new branch 'session1-notes'
+$ mkdir session1
+# create session1/notes.md with one line: Notes for Session 1
+$ git add session1/notes.md
+$ git commit -m "Add Session 1 notes"
+[session1-notes 8f165c3] Add Session 1 notes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 session1/notes.md
+$ git log --oneline --graph --all
+* 8f165c3 (HEAD -> session1-notes) Add Session 1 notes
+* 05d9f56 (main) Add .gitignore
+* 984e524 Add student name to README
+* d106663 Add README for SCM evidence repository

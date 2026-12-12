@@ -1,0 +1,26 @@
+$ git switch main
+Switched to branch 'main'
+$ ls
+README.md
+$ git switch session1-notes
+Switched to branch 'session1-notes'
+$ ls
+README.md
+session1
+$ git switch main
+Switched to branch 'main'
+$ git branch --show-current
+main
+$ git merge session1-notes
+Updating 05d9f56..8f165c3
+Fast-forward
+ session1/notes.md | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 session1/notes.md
+$ git log --oneline --graph --all
+* 8f165c3 (HEAD -> main, session1-notes) Add Session 1 notes
+* 05d9f56 Add .gitignore
+* 984e524 Add student name to README
+* d106663 Add README for SCM evidence repository
+$ git branch -d session1-notes
+Deleted branch session1-notes (was 8f165c3).

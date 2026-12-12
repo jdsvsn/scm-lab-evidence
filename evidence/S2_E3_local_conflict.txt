@@ -1,0 +1,92 @@
+$ git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+$ mkdir session2
+# create session2/conflict-demo.md with the single line: Deployment target: TBD
+$ git add session2/conflict-demo.md
+warning: in the working copy of 'session2/conflict-demo.md', LF will be replaced by CRLF the next time Git touches it
+$ git commit -m "Add conflict demo base file"
+[main 7380866] Add conflict demo base file
+ 1 file changed, 1 insertion(+)
+ create mode 100644 session2/conflict-demo.md
+$ git switch -c branch-a
+Switched to a new branch 'branch-a'
+# edit: Deployment target: staging
+$ git add session2/conflict-demo.md
+warning: in the working copy of 'session2/conflict-demo.md', LF will be replaced by CRLF the next time Git touches it
+$ git commit -m "Set deployment target to staging"
+[branch-a 7696554] Set deployment target to staging
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git switch main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+$ git switch -c branch-b
+Switched to a new branch 'branch-b'
+# edit the same line: Deployment target: production
+$ git add session2/conflict-demo.md
+warning: in the working copy of 'session2/conflict-demo.md', LF will be replaced by CRLF the next time Git touches it
+$ git commit -m "Set deployment target to production"
+[branch-b 8af25f8] Set deployment target to production
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git switch main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+$ git merge branch-a
+Updating 7380866..7696554
+Fast-forward
+ session2/conflict-demo.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git merge branch-b
+Auto-merging session2/conflict-demo.md
+CONFLICT (content): Merge conflict in session2/conflict-demo.md
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   session2/conflict-demo.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ cat session2/conflict-demo.md
+<<<<<<< HEAD
+Deployment target: staging
+=======
+Deployment target: production
+>>>>>>> branch-b
+# edit session2/conflict-demo.md: chose combined content, removed all three marker lines
+$ cat session2/conflict-demo.md
+Deployment target: staging (production after approval)
+$ git add session2/conflict-demo.md
+warning: in the working copy of 'session2/conflict-demo.md', LF will be replaced by CRLF the next time Git touches it
+$ git commit -m "Resolve conflict: staging first, production after approval"
+[main edd2edc] Resolve conflict: staging first, production after approval
+$ git log --oneline --graph --all
+*   edd2edc (HEAD -> main) Resolve conflict: staging first, production after approval
+|\  
+| * 8af25f8 (branch-b) Set deployment target to production
+* | 7696554 (branch-a) Set deployment target to staging
+|/  
+* 7380866 Add conflict demo base file
+* 61a4c58 (origin/main, origin/HEAD) Add Session 1 reflection
+* 00f27cc Add teammate file
+* 8f165c3 Add Session 1 notes
+* 05d9f56 Add .gitignore
+* 984e524 Add student name to README
+* d106663 Add README for SCM evidence repository
+$ git push
+To https://github.com/jdsvsn/scm-lab-evidence.git
+   61a4c58..edd2edc  main -> main
+$ git branch -d branch-a branch-b
+Deleted branch branch-a (was 7696554).
+Deleted branch branch-b (was 8af25f8).
+$ git log --oneline --merges -1 --format="%h parents: %p"
+edd2edc parents: 7696554 8af25f8

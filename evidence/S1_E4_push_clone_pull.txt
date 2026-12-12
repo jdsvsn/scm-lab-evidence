@@ -1,0 +1,41 @@
+$ git remote add origin https://github.com/jdsvsn/scm-lab-evidence.git
+$ git remote -v
+origin	https://github.com/jdsvsn/scm-lab-evidence.git (fetch)
+origin	https://github.com/jdsvsn/scm-lab-evidence.git (push)
+$ git push -u origin main
+To https://github.com/jdsvsn/scm-lab-evidence.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+$ cd ..
+$ git clone https://github.com/jdsvsn/scm-lab-evidence.git scm-lab-evidence-teammate
+Cloning into 'scm-lab-evidence-teammate'...
+$ cd scm-lab-evidence-teammate
+# create teammate.md with one line
+$ git add teammate.md
+warning: in the working copy of 'teammate.md', LF will be replaced by CRLF the next time Git touches it
+$ git commit -m "Add teammate file"
+[main 00f27cc] Add teammate file
+ 1 file changed, 1 insertion(+)
+ create mode 100644 teammate.md
+$ git push
+To https://github.com/jdsvsn/scm-lab-evidence.git
+   8f165c3..00f27cc  main -> main
+$ cd ../scm-lab-evidence
+$ git pull
+From https://github.com/jdsvsn/scm-lab-evidence
+   8f165c3..00f27cc  main       -> origin/main
+Updating 8f165c3..00f27cc
+Fast-forward
+ teammate.md | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 teammate.md
+$ git log --oneline --graph --all
+* 00f27cc (HEAD -> main, origin/main, origin/HEAD) Add teammate file
+* 8f165c3 Add Session 1 notes
+* 05d9f56 Add .gitignore
+* 984e524 Add student name to README
+* d106663 Add README for SCM evidence repository
+$ ls
+README.md
+session1
+teammate.md

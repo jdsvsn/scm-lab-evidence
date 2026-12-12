@@ -1,0 +1,45 @@
+$ git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+$ git pull
+Already up to date.
+$ git switch -c issue-1-traceability-template
+Switched to a new branch 'issue-1-traceability-template'
+# create session2/traceability-note.md using the template in Appendix C
+$ git add session2/traceability-note.md
+warning: in the working copy of 'session2/traceability-note.md', LF will be replaced by CRLF the next time Git touches it
+$ git commit -m "Add traceability note template (refs #1)"
+[issue-1-traceability-template 2adf2c7] Add traceability note template (refs #1)
+ 1 file changed, 11 insertions(+)
+ create mode 100644 session2/traceability-note.md
+$ git push -u origin issue-1-traceability-template
+remote: 
+remote: Create a pull request for 'issue-1-traceability-template' on GitHub by visiting:        
+remote:      https://github.com/jdsvsn/scm-lab-evidence/pull/new/issue-1-traceability-template        
+remote: 
+To https://github.com/jdsvsn/scm-lab-evidence.git
+ * [new branch]      issue-1-traceability-template -> issue-1-traceability-template
+branch 'issue-1-traceability-template' set up to track 'origin/issue-1-traceability-template'.
+# author applies review suggestion locally: add Commit(s) row
+$ git diff
+warning: in the working copy of 'session2/traceability-note.md', LF will be replaced by CRLF the next time Git touches it
+diff --git a/session2/traceability-note.md b/session2/traceability-note.md
+index 6e2994d..8859116 100644
+--- a/session2/traceability-note.md
++++ b/session2/traceability-note.md
+@@ -4,6 +4,7 @@
+ |---|---|
+ | Change request / Issue | #N https://github.com/jdsvsn/scm-lab-evidence/issues/N |
+ | Branch | issue-N-short-description |
++| Commit(s) | abc1234 commit message (refs #N) |
+ | Pull request | #M https://github.com/jdsvsn/scm-lab-evidence/pull/M |
+ | Reviewer / review evidence | name, review type (comment/approve), date, link |
+ | Merge result | merged into main, merge commit abc1234, date |
+$ git add session2/traceability-note.md
+warning: in the working copy of 'session2/traceability-note.md', LF will be replaced by CRLF the next time Git touches it
+$ git commit -m "Add commit row to traceability template per review (refs #1)"
+[issue-1-traceability-template 032a7b4] Add commit row to traceability template per review (refs #1)
+ 1 file changed, 1 insertion(+)
+$ git push
+To https://github.com/jdsvsn/scm-lab-evidence.git
+   2adf2c7..032a7b4  issue-1-traceability-template -> issue-1-traceability-template

@@ -1,0 +1,73 @@
+$ mkdir scm-lab-evidence && cd scm-lab-evidence
+$ git init
+Initialized empty Git repository in C:/Users/User/Documents/scm/scm-lab-evidence/.git/
+$ git status
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+$ echo "# SCM Lab Evidence" > README.md
+$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	README.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+$ git add README.md
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+$ git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   README.md
+
+$ git commit -m "Add README for SCM evidence repository"
+[main (root-commit) d106663] Add README for SCM evidence repository
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+$ git log --oneline
+d106663 Add README for SCM evidence repository
+# edit README.md: add name and student ID
+$ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ git diff
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+diff --git a/README.md b/README.md
+index b2de947..f4c2c0d 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1,2 @@
+ # SCM Lab Evidence
++Jude Paru Laurence (99348)
+$ git add README.md
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+$ git commit -m "Add student name to README"
+[main 984e524] Add student name to README
+ 1 file changed, 1 insertion(+)
+$ git log --oneline
+984e524 Add student name to README
+d106663 Add README for SCM evidence repository
+$ git add .gitignore
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+$ git commit -m "Add .gitignore"
+[main 05d9f56] Add .gitignore
+ 1 file changed, 3 insertions(+)
+ create mode 100644 .gitignore
+$ git log --oneline
+05d9f56 Add .gitignore
+984e524 Add student name to README
+d106663 Add README for SCM evidence repository

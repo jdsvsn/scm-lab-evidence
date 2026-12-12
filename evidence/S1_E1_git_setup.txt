@@ -1,0 +1,10 @@
+$ git --version
+git version 2.53.0.windows.1
+$ git config --global --list
+user.name=Jude Paru Laurence
+user.email=judeparu123@gmail.com
+filter.lfs.process=git-lfs filter-process
+filter.lfs.required=true
+filter.lfs.clean=git-lfs clean -- %f
+filter.lfs.smudge=git-lfs smudge -- %f
+init.defaultbranch=main
